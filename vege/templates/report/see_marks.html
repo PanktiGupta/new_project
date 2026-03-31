@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report</title>
+</head>
+<body>
+    <div class="container mt-5 ">
+        <h4> Rank : {{ queryset.first.student.studentreportcard.first.student_rank }} </h4>
+       <h4> Total :{{ total_marks.total_marks }} </h4>
+       <h4>Date of Report Card: {{ queryset.first.student.studentreportcard.first.date_of_report_card }}</h4>
+        <table class="table table-striped" style="width: 25%; margin: auto;" >
+  <tbody>
+    {%for marks in queryset %}
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>  
+       <th>{{ marks.marks }}</th>
+        <th>{{ marks.subject_name }}</th>
+
+    </tr>
+    {% endfor %}
+   
+</div>
+  </tbody>
+</table>
+
+</body>
+</html>

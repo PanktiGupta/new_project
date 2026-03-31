@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<header>
+    <h1>My Website</h1>
+    
+</header>
+<main>
+    <h2>Welcome</h2>
+    <p>This is the home page.</p>
+    <table>
+  <tr>
+    <th>S No.</th>
+    <th>Name</th>
+    <th>Age</th>
+    <th>can vote</th>
+  </tr>
+  {% for people in peoples %}
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{people.name}}</td>
+    <td>{{people.age}}</td>
+    <td >{% if people.age >= 18 %}
+        Yes
+        {% else %}
+        No
+        {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<a href="{% url 'about' %}">About Us</a> |
+<a href="{% url 'contact' %}">Contact Us</a>
+</main>
+{% endblock %}
